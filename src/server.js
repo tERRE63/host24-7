@@ -3,7 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import { createMonitor, validateMonitorInput, checkMonitor, calculateUptime } from "./monitor.js";
-import { JsonStore } from "./store.js";
+import { PgStore } from "./pg-store.js";
+import { testDatabase } from "./config/database.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -11,8 +12,7 @@ const PORT = Number(process.env.PORT || 3000);
 const INTERVAL = Math.max(5000, Number(process.env.CHECK_INTERVAL_MS || 60000));
 const TIMEOUT = Math.max(1000, Number(process.env.REQUEST_TIMEOUT_MS || 10000));
 const API_KEY = process.env.API_KEY || "";
-const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT, "data"));
-const store = new JsonStore(DATA_DIR);
+const store = new PgStore();
 let monitors = [];
 let checking = false;
 
@@ -146,6 +146,7 @@ async function checkSingle(monitor) {
   await store.saveAll(monitors);
 }
 
+await testDatabase();
 await store.init();
 monitors = await store.getAll();
 server.listen(PORT, () => {
