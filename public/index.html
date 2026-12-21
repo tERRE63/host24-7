@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Host24-7 website and server uptime monitoring dashboard">
+  <title>Host24-7 — Monitoring</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">H</span><span>Host<span class="muted">24-7</span></span></a>
+      <div class="top-actions"><span class="live-dot"></span><span>MONITORING DASHBOARD</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h1>Your services, <span class="accent">in view.</span></h1>
+          <p class="subheading">Track uptime and response times from one simple dashboard.</p>
+        </div>
+        <button id="refreshButton" class="button secondary" type="button">↻ Refresh</button>
+      </section>
+
+      <section class="stats" aria-label="Monitoring summary">
+        <article class="stat-card"><span class="stat-label">TOTAL SERVICES</span><strong id="totalCount">0</strong><span class="stat-foot">Configured monitors</span></article>
+        <article class="stat-card"><span class="stat-label">OPERATIONAL</span><strong id="upCount" class="good">0</strong><span class="stat-foot">Currently responding</span></article>
+        <article class="stat-card"><span class="stat-label">ISSUES</span><strong id="downCount" class="bad">0</strong><span class="stat-foot">Down or not checked</span></article>
+        <article class="stat-card"><span class="stat-label">AVG. RESPONSE</span><strong id="avgLatency">—</strong><span class="stat-foot">Across checked services</span></article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">YOUR INFRASTRUCTURE</p><h2>Monitored services</h2></div>
+          <span id="lastUpdated" class="muted small">Waiting for data</span>
+        </div>
+        <div id="monitorList" class="monitor-list"><div class="empty">Loading monitors…</div></div>
+      </section>
+
+      <section class="panel add-panel">
+        <div class="panel-heading"><div><p class="eyebrow">GET STARTED</p><h2>Add a monitor</h2></div></div>
+        <form id="addForm" class="add-form">
+          <label>Service name<input id="nameInput" maxlength="80" placeholder="My website" required></label>
+          <label>Website URL<input id="urlInput" type="url" placeholder="https://example.com" required></label>
+          <label>API key <span class="muted">(if configured by the administrator)</span><input id="apiKeyInput" type="password" placeholder="Optional API key" autocomplete="off"></label>
+          <button class="button primary" type="submit">＋ Add monitor</button>
+        </form>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </section>
+      <footer>Host24-7 <span>·</span> Open-source uptime monitoring <span>·</span> <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></footer>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
